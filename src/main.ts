@@ -2,7 +2,6 @@ import './style.css';
 import { mountScene } from './scene';
 import { renderPanel } from './panels';
 import { mountWorkSection } from './work';
-import { createWorldUI } from './world/ui';
 import sceneSource from './scene.ts?raw';
 import buildRigSource from './scene/buildRig.ts?raw';
 import crtScreenSource from './scene/crtScreen.ts?raw';
@@ -1015,7 +1014,6 @@ const sourcePanelEl = getEl<HTMLDivElement>('source-tabpanel');
 const sourceMetaEl = getEl<HTMLSpanElement>('source-meta');
 const sourceCopyBtn = getEl<HTMLButtonElement>('source-copy');
 const sourceCopyLabel = getEl<HTMLSpanElement>('source-copy-label');
-const clockEl = getEl<HTMLTimeElement>('ist-clock');
 const soundToggleBtn = getEl<HTMLButtonElement>('sound-toggle');
 const soundLabelEl = getEl<HTMLSpanElement>('sound-label');
 const figureCaptionEl = document.querySelector<HTMLElement>('.figure-caption');
@@ -1027,8 +1025,6 @@ const dialogTitleEl = getEl<HTMLHeadingElement>('dialog-title');
 const dialogCloseBtn = getEl<HTMLButtonElement>('dialog-close');
 const dialogBodyEl = getEl<HTMLDivElement>('dialog-body');
 const workSectionEl = getEl<HTMLElement>('work');
-const worldOverlayEl = getEl<HTMLDivElement>('world');
-const worldEnterLink = document.querySelector<HTMLAnchorElement>('[data-open-world]');
 const navButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-open]'));
 const workScrollLinks = Array.from(
   document.querySelectorAll<HTMLAnchorElement>('[data-scroll-work]'),
@@ -1075,27 +1071,6 @@ function updateFigureCaption(): void {
 
 updateFigureCaption();
 
-/* -------------------------------------------------------------------------- */
-/* Live IST Clock                                                             */
-/* -------------------------------------------------------------------------- */
-
-const istFormatter = new Intl.DateTimeFormat('en-IN', {
-  timeZone: 'Asia/Kolkata',
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-  hour12: false,
-});
-
-function updateClock(): void {
-  const now = new Date();
-  const formatted = istFormatter.format(now);
-  clockEl.textContent = `${formatted} IST`;
-  clockEl.dateTime = now.toISOString();
-}
-
-updateClock();
-window.setInterval(updateClock, 1000);
 
 /* -------------------------------------------------------------------------- */
 /* Multi-file Source Inspector (lazy parse + on-demand large file rendering)  */
@@ -1445,6 +1420,7 @@ sourceCopyBtn.addEventListener('click', () => {
 
 function setSourceMode(enabled: boolean, options: { focusToggle?: boolean } = {}): void {
   if (sourceMode === enabled) return;
+  if (enabled) showComputer(true);
   sourceMode = enabled;
   sound.playToggle(enabled);
 
@@ -1479,6 +1455,13 @@ function setSourceMode(enabled: boolean, options: { focusToggle?: boolean } = {}
   updateFigureCaption();
 }
 
+const visibilityButton = getEl<HTMLButtonElement>('computer-toggle');
+function showComputer(visible: boolean): void {
+  sceneStage.hidden = !visible;
+  visibilityButton.textContent = visible ? 'Hide 3D' : 'Show 3D';
+  visibilityButton.setAttribute('aria-expanded', String(visible));
+}
+visibilityButton.addEventListener('click', () => showComputer(Boolean(sceneStage.hidden)));
 sourceToggleBtn.addEventListener('click', () => {
   setSourceMode(!sourceMode);
 });
@@ -1540,12 +1523,6 @@ function finalizeDialogClose(): void {
   activeSection = null;
   updateNavCurrent(null);
 
-  if (worldUI.isOpen()) {
-    lastFocusedBeforeDialog = null;
-    worldUI.focusReturn();
-    return;
-  }
-
   const returnTarget =
     lastFocusedBeforeDialog && lastFocusedBeforeDialog.isConnected
       ? lastFocusedBeforeDialog
@@ -1570,6 +1547,11 @@ function closeDialog(): void {
 
 function openSection(rawId: string): void {
   const key = rawId.trim().toLowerCase();
+  if (key === 'work') {
+    if (dialogEl.open) finalizeDialogClose();
+    navigateToWork(true);
+    return;
+  }
   if (key === 'source') {
     if (dialogEl.open) finalizeDialogClose();
     setSourceMode(!sourceMode, { focusToggle: sourceMode });
@@ -1716,73 +1698,10 @@ workObserver.observe(workSectionEl);
 function syncAllSoundButtons(enabled: boolean): void {
   soundToggleBtn.setAttribute('aria-pressed', String(enabled));
   soundLabelEl.textContent = enabled ? 'Sound on' : 'Sound off';
-  worldUI.syncSound(enabled);
 }
-
-let worldOpenedViaPush = false;
-
-const worldUI = createWorldUI(worldOverlayEl, {
-  openSection: (id: string) => openSection(id),
-  onClose: () => closeWorld({ fromUI: true }),
-  isSoundEnabled: () => sound.isEnabled(),
-  onToggleSound: () => {
-    const on = sound.toggle();
-    syncAllSoundButtons(on);
-    return on;
-  },
-  onClickSound: () => sound.playClick(),
-  onTickSound: () => sound.playTick(),
-});
-
-function openWorld(pushHash: boolean): void {
-  if (dialogEl.open) finalizeDialogClose();
-  if (worldUI.isOpen()) return;
-  if (pushHash && window.location.hash !== '#world') {
-    history.pushState(null, '', '#world');
-    worldOpenedViaPush = true;
-  }
-  document.documentElement.classList.add('is-world-open');
-  worldUI.open();
-}
-
-function closeWorld(options: { fromUI: boolean }): void {
-  if (!worldUI.isOpen()) return;
-  worldUI.close();
-  document.documentElement.classList.remove('is-world-open');
-
-  if (options.fromUI) {
-    if (worldOpenedViaPush) {
-      worldOpenedViaPush = false;
-      history.back();
-    } else if (window.location.hash === '#world') {
-      history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
-    }
-  } else {
-    worldOpenedViaPush = false;
-  }
-
-  window.requestAnimationFrame(() => {
-    if (!worldUI.isOpen() && !dialogEl.open) {
-      worldEnterLink?.focus({ preventScroll: true });
-    }
-  });
-}
-
-worldEnterLink?.addEventListener('click', (event) => {
-  event.preventDefault();
-  sound.playToggle(true);
-  openWorld(true);
-});
 
 window.addEventListener('hashchange', () => {
   const hash = window.location.hash;
-  if (hash === '#world') {
-    openWorld(false);
-    return;
-  }
-  if (worldUI.isOpen()) {
-    closeWorld({ fromUI: false });
-  }
   if (hash === '#work') {
     navigateToWork(false);
   } else if (hash === '' || hash === '#top') {
@@ -1790,28 +1709,13 @@ window.addEventListener('hashchange', () => {
   }
 });
 
-// Handle initial deep-links (#work or #world)
-if (window.location.hash === '#world') {
-  openWorld(false);
-} else if (window.location.hash === '#work') {
+if (window.location.hash === '#work') {
   isWorkInView = true;
   syncHeaderWorkCurrent();
 }
 
-// Escape exits campus tour -> world overlay -> source mode (when no dialog sits above)
 window.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape' || dialogEl.open) return;
-  if (worldUI.isInCampus()) {
-    event.preventDefault();
-    worldUI.exitCampus();
-    return;
-  }
-  if (worldUI.isOpen()) {
-    event.preventDefault();
-    sound.playClose();
-    closeWorld({ fromUI: true });
-    return;
-  }
   if (sourceMode) {
     event.preventDefault();
     setSourceMode(false, { focusToggle: true });
@@ -1961,7 +1865,6 @@ window.addEventListener('beforeunload', () => {
   sceneAttrObserver.disconnect();
   workObserver.disconnect();
   teardownPanel();
-  worldUI.dispose();
   try {
     sceneHandle?.dispose();
   } catch {

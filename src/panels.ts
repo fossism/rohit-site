@@ -16,7 +16,6 @@ const LINKS = {
   post: "https://imrohit.bearblog.dev/why-bihar-needs-strong-technical-internship-opportunities/",
   linkedin: "https://www.linkedin.com/in/rohitfoss",
   x: "https://x.com/rohitdotx",
-  clubs: "https://github.com/fossism/clubsgecsheikhpura",
   biharfoss: "https://github.com/fossism/biharfoss",
   fossEventCli: "https://github.com/fossism/foss-event-cli",
 } as const;
@@ -36,15 +35,8 @@ const TIMELINE: readonly TimelineEntry[] = [
     date: "Active",
     kind: "role",
     kindLabel: "Core Team",
-    title: "FOSS Club, Government Engineering College, Sheikhpura",
-    meta: "Building campus open-source culture with friends and fellow students.",
-  },
-  {
-    date: "Active",
-    kind: "role",
-    kindLabel: "Core Team",
     title: "FOSS United Bihar",
-    meta: "Helping run city community meetups and open-source gatherings across Bihar.",
+    meta: "Helping run city community meetups and open-source gatherings.",
   },
   {
     date: "26–27 Sep 2026",
@@ -65,7 +57,7 @@ const TIMELINE: readonly TimelineEntry[] = [
     kind: "talk",
     kindLabel: "Talk",
     title: "Digital Commons and Public AI",
-    meta: "Government Engineering College, Sheikhpura.",
+    meta: "Community talk",
   },
   {
     date: "09 Dec 2025",
@@ -168,113 +160,6 @@ const CRT_PENGUIN_PALETTE: Readonly<Record<string, string>> = {
   E: "#071a12",
 };
 
-/* 32x22 Work exhibition plates — near-black ground, cream / mint / orange */
-const ART_PALETTE: Readonly<Record<string, string>> = {
-  k: "#0c0d0b", // near-black ground
-  w: "#f2ede1", // warm cream
-  s: "#b9b2a4", // soft cream
-  g: "#3b3a35", // charcoal silhouette / muted bracket
-  m: "#8dffcc", // bright mint
-  t: "#319970", // mid mint
-  d: "#143d2e", // deep water mint
-  o: "#ff5a1f", // signature orange
-  a: "#ff9b54", // warm amber-orange
-  r: "#8c2b0a", // ember horizon
-  e: "#381408", // dusk wash
-  n: "#1a0b06", // upper dusk tint
-};
-
-/* Chalo Chhath Ghat: Bihar sunset over the river with ghat diyas, boat & reflections */
-const CHHATH_ART: readonly string[] = [
-  "kkkkkkkkkkkkkskkkkkkkkkkkkkkkkkk",
-  "kkkkkskkkkkkkkkkkkkkkkkkskkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
-  "nnnnnnnnnnnnnnoorrnnnnnnnnnnnnnn",
-  "eeeeeeeeeeeerowwooreeeeeeeeeeeee",
-  "eeeeeeeeeeerawwwwaareeeeeeeeeeee",
-  "rrrrrrrrrroawwwwwwaorrrrrrrrrrrr",
-  "gggggrrrrroawwwwwwaorrrrrrrrrrrr",
-  "gggggggrrraoaawwaaoorrrrrrrrrrrr",
-  "ggagggaggrrooooooooorrrrrrrrrggg",
-  "ggogggoggrrrrrrrrrrrrrrrrrrrrggg",
-  "ddddddtttttoaaaaaaottttddddddddd",
-  "kkkkkkkkkkkawwwwwwakkkskkkkkkkkk",
-  "kkkkttkkkkkkoaaaaoookkkkwkkkkkkk",
-  "kkkkkkkkkkkkkwwwwkkkwsssssssswkk",
-  "kttkkkkkkkkkkkaaakkkksssssssskkk",
-  "kkkkkkkkkktttkwwkttkkkktttkkkkkk",
-  "kkkkkkkkkkkkkaooakkkkkkkkkkkkkkk",
-  "kddkkkkkkkkkktookkkkkkkdddkkkkkk",
-  "kkkkkkkkkkkookkkookkkkkkkkkkkkkk",
-  "kkkkkkkkkkkddkkkkddkkkkkkkkkddkk",
-];
-
-/* chaind-cli: tiny connected terminals bridged to a central Unix socket daemon */
-const CHAIND_ART: readonly string[] = [
-  "gkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkg",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkmmmmmmmmmkkkkkkkkkkkkkkkkkkkkk",
-  "kkmtttttttmkkkkkkkkkkkkkkkkkkkkk",
-  "kkmkkkkkkkmkkkkkkmmmmmmmmmmmmmkk",
-  "kkmkwswswkmttttttmkskokwkkkkkmkk",
-  "kkmkkkkkkkmkktkkkmmmmmmmmmmmmmkk",
-  "kkmmmmmmmmmkkskkkmkkkkkkkkkkkmkk",
-  "kkkkkkkkkkkkktkkkmkwkswswswkkmkk",
-  "kkkkkkkkkkkkkttttmkwkkkkkkkkkmkk",
-  "kkkkkkkkkkkkkkkkkmkwkswkwosokmkk",
-  "kkkkkkkkkkkkkaaaamkwkkkkkkkkkmkk",
-  "kkoooooooookkakkkmkwkswswkkokmkk",
-  "kkorrrrrrrokkskkkmkkkkkkkkkkkmkk",
-  "kkokkkkkkkokkskkkmkkkkkwkkkkkmkk",
-  "kkokwswswkoooookkmmmmmmmmmmmmmkk",
-  "kkokkkkkkkokkkkkkkkkkkkkkkkkkkkk",
-  "kkoooooooookkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "gkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkg",
-];
-
-/* OpenQR: balanced QR-like pixel matrix with cream/mint/orange finder eyes */
-const OPENQR_ART: readonly string[] = [
-  "gkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkg",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkwwwwwwwkwkwkwwwwwwwkkkkkkk",
-  "kkkkkkwkkkkkwkskmkwkkkkkwkkkkkkk",
-  "kkkkkkwkmmmkwkwkskwkoookwkkkkkkk",
-  "kkkkkkwkmmmkwkmkwkwkoookwkkkkkkk",
-  "kkkkkkwkmmmkwkskskwkoookwkkkkkkk",
-  "kkkkkkwkkkkkwkwkwkwkkkkkwkkkkkkk",
-  "kkkkkkwwwwwwwkwkwkwwwwwwwkkkkkkk",
-  "kkkkkkkkkkkkkskskskkkkkkkkkkkkkk",
-  "kkkkkkwkmmkwokwkwkskwwkwwkkkkkkk",
-  "kkkkkkskkwkwkkmmwkwkskokwkkkkkkk",
-  "kkkkkkwkwowkwwwkskwwkskkwkkkkkkk",
-  "kkkkkkskkskkmkwkwwkskwkskkkkkkkk",
-  "kkkkkkwwwwwwwkskskwkoowwwkkkkkkk",
-  "kkkkkkwkkkkkwkwkskskkskokkkkkkkk",
-  "kkkkkkwkwwwkwkmkwkwwwkwwskkkkkkk",
-  "kkkkkkwkwwwkwkskwwkskkmmwkkkkkkk",
-  "kkkkkkwkwwwkwkwkskkwwkskwkkkkkkk",
-  "kkkkkkwkkkkkwkskmkwwokwwskkkkkkk",
-  "kkkkkkwwwwwwwkwkwkwkwwkwwkkkkkkk",
-  "gkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkg",
-];
-
-function createProjectArt(doc: Document, slug: ProjectId, label: string): SVGSVGElement | null {
-  if (slug === "chalo-chhathghat") {
-    return createPixelSvg(doc, CHHATH_ART, ART_PALETTE, "ex-art", label);
-  }
-  if (slug === "chaind-cli") {
-    return createPixelSvg(doc, CHAIND_ART, ART_PALETTE, "ex-art", label);
-  }
-  if (slug === "openqr") {
-    return createPixelSvg(doc, OPENQR_ART, ART_PALETTE, "ex-art", label);
-  }
-  return null;
-}
-
 /* ------------------------------------------------------------------ */
 /*  Entry point                                                        */
 /* ------------------------------------------------------------------ */
@@ -286,7 +171,7 @@ export function renderPanel(
 ): () => void {
   el.replaceChildren();
   if (id === "terminal") return renderTerminal(el, open);
-  if (id === "work" || id === "community" || id === "about") {
+  if (id === "community" || id === "about") {
     return renderInfoPanel(el, id, open);
   }
   return renderInfoPanel(el, "about", open);
@@ -364,110 +249,13 @@ function readableUrl(url: string): string {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Work exhibition panel                                              */
-/* ------------------------------------------------------------------ */
-
-function buildWork(doc: Document, root: HTMLElement): void {
-  const intro = el(doc, "header", "ex-intro");
-  intro.append(
-    el(doc, "p", "ex-kicker", "Selected builds"),
-    el(doc, "p", "ex-lead", "From a village courtyard to the Ganga, 600 metres fit inside a browser."),
-    el(
-      doc,
-      "p",
-      "ex-sub",
-      "A mix of 3D scenes, local Unix-socket daemons, Rust CLIs, and small browser tools — all public under @fossism.",
-    ),
-  );
-  root.append(intro);
-
-  const leads = PROJECTS.filter((p) => p.lead);
-  const rest = PROJECTS.filter((p) => !p.lead);
-
-  const leadSection = el(doc, "section", "ex-section");
-  const list = el(doc, "ol", "ex-features");
-
-  leads.forEach((p, idx) => {
-    const item = el(doc, "li", "ex-feature");
-    const primaryHref = p.live ?? p.demo ?? p.source;
-
-    const artLink = extLink(doc, primaryHref, "", "ex-art-link");
-    artLink.setAttribute(
-      "aria-label",
-      `${p.name} — ${p.live ? "open live site" : p.demo ? "watch demo video" : "view source"}`,
-    );
-    const svg = createProjectArt(doc, p.slug, p.artLabel ?? p.name);
-    if (svg) artLink.append(svg);
-
-    const body = el(doc, "div", "ex-feature-body");
-    const meta = el(doc, "div", "ex-feature-meta");
-    meta.append(el(doc, "span", "ex-num", String(idx + 1).padStart(2, "0")));
-    if (p.stack) {
-      meta.append(el(doc, "span", "ex-sep", "/"), el(doc, "span", "", p.stack));
-    }
-
-    const title = el(doc, "h3", "ex-feature-title");
-    title.append(extLink(doc, primaryHref, p.name));
-
-    const desc = el(doc, "p", "ex-feature-desc", p.desc);
-
-    const links = el(doc, "div", "ex-feature-links");
-    if (p.live) {
-      links.append(actionLink(doc, p.live, "Live site", { primary: true }));
-      links.append(actionLink(doc, p.source, "Source"));
-    } else if (p.demo) {
-      links.append(actionLink(doc, p.demo, "Watch demo", { primary: true }));
-      links.append(actionLink(doc, p.source, "Source"));
-    } else {
-      links.append(actionLink(doc, p.source, "Source", { primary: true }));
-    }
-
-    body.append(meta, title, desc, links);
-    item.append(artLink, body);
-    list.append(item);
-  });
-
-  leadSection.append(list);
-  root.append(leadSection);
-
-  const indexSection = el(doc, "section", "ex-section");
-  indexSection.append(sectionHead(doc, "More tools & index", String(rest.length).padStart(2, "0")));
-  const indexList = el(doc, "ul", "ex-index");
-
-  for (const p of rest) {
-    const row = el(doc, "li", "ex-index-row");
-    const name = el(doc, "div", "ex-index-name");
-    name.append(extLink(doc, p.live ?? p.source, p.name));
-    const desc = el(doc, "div", "ex-index-desc", p.desc);
-    const links = el(doc, "div", "ex-index-links");
-    if (p.live) links.append(extLink(doc, p.live, "Live ↗", "ex-index-link"));
-    links.append(extLink(doc, p.source, "Source ↗", "ex-index-link"));
-    row.append(name, desc, links);
-    indexList.append(row);
-  }
-
-  indexSection.append(indexList);
-  root.append(indexSection);
-
-  const foot = el(doc, "footer", "ex-foot");
-  foot.append(el(doc, "p", "ex-foot-note", "Run github or projects in the terminal for clickable links."));
-  const footLinks = el(doc, "div", "ex-foot-links");
-  footLinks.append(
-    actionLink(doc, LINKS.repos, "All repos"),
-    actionLink(doc, "terminal", "Terminal", { internal: true }),
-  );
-  foot.append(footLinks);
-  root.append(foot);
-}
-
-/* ------------------------------------------------------------------ */
 /*  Community exhibition panel                                         */
 /* ------------------------------------------------------------------ */
 
 function buildCommunity(doc: Document, root: HTMLElement): void {
   const intro = el(doc, "header", "ex-intro");
   intro.append(
-    el(doc, "p", "ex-kicker ex-kicker--mint", "FOSS in Bihar"),
+    el(doc, "p", "ex-kicker ex-kicker--mint", "Open source"),
     el(
       doc,
       "p",
@@ -530,13 +318,8 @@ function buildCommunity(doc: Document, root: HTMLElement): void {
     },
     {
       name: "biharfoss",
-      desc: "Promoting open source and innovation across Bihar.",
+      desc: "Promoting open source and innovation.",
       source: LINKS.biharfoss,
-    },
-    {
-      name: "clubsgecsheikhpura",
-      desc: "Active clubs at Government Engineering College, Sheikhpura (BEU).",
-      source: LINKS.clubs,
     },
   ]) {
     const row = el(doc, "li", "ex-index-row");
@@ -570,12 +353,12 @@ function buildCommunity(doc: Document, root: HTMLElement): void {
 function buildAbout(doc: Document, root: HTMLElement): void {
   const intro = el(doc, "header", "ex-intro");
   intro.append(
-    el(doc, "p", "ex-kicker", "Rohit Kumar · Bihar, India"),
+    el(doc, "p", "ex-kicker", "Rohit Kumar"),
     el(
       doc,
       "p",
       "ex-lead ex-lead--prose",
-      "I build open-source software in public and volunteer with FOSS communities across Bihar.",
+      "I build open-source software in public and volunteer with FOSS communities.",
     ),
   );
   root.append(intro);
@@ -596,9 +379,7 @@ function buildAbout(doc: Document, root: HTMLElement): void {
 
   const p2 = el(doc, "p");
   p2.append(
-    "Recent public builds range from the five-zone 3D world in ",
-    extLink(doc, "https://chalo-chhathghat.vercel.app", "Chalo Chhath Ghat", "ex-inline-link"),
-    " and the Go Unix-socket daemon ",
+    "My projects range from the Go daemon ",
     extLink(doc, "https://github.com/fossism/chaind-cli", "chaind-cli", "ex-inline-link"),
     " to the Rust event CLI ",
     extLink(doc, LINKS.fossEventCli, "fossmeet", "ex-inline-link"),
@@ -611,7 +392,7 @@ function buildAbout(doc: Document, root: HTMLElement): void {
 
   const p3 = el(doc, "p");
   p3.append(
-    "I'm on the core team of the FOSS Club at Government Engineering College, Sheikhpura and FOSS United Bihar, volunteered at IndiaFOSS 2026, and write at ",
+    "I volunteer with FOSS United and write at ",
     extLink(doc, LINKS.blog, "imrohit.bearblog.dev", "ex-inline-link"),
     ".",
   );
@@ -621,8 +402,6 @@ function buildAbout(doc: Document, root: HTMLElement): void {
 
   const facts = el(doc, "dl", "ex-facts");
   for (const [term, value] of [
-    ["Based", "Bihar, India"],
-    ["Community", "FOSS Club, GEC Sheikhpura · FOSS United Bihar"],
     ["GitHub bio", "@Bodhya-Community · @fossunited"],
     ["Writing", "imrohit.bearblog.dev"],
   ] as const) {
@@ -669,15 +448,14 @@ function buildAbout(doc: Document, root: HTMLElement): void {
 
 function renderInfoPanel(
   host: HTMLElement,
-  id: "work" | "community" | "about",
+  id: "community" | "about",
   open: (id: string) => void,
 ): () => void {
   const doc = host.ownerDocument;
   const ac = new AbortController();
   const root = el(doc, "div", `ex ex--${id}`);
 
-  if (id === "work") buildWork(doc, root);
-  else if (id === "community") buildCommunity(doc, root);
+  if (id === "community") buildCommunity(doc, root);
   else buildAbout(doc, root);
 
   host.appendChild(root);
@@ -772,7 +550,7 @@ function fillPrompt(container: HTMLElement): void {
   at.textContent = "@";
   const host = doc.createElement("span");
   host.className = "rt-p-host";
-  host.textContent = "gec";
+  host.textContent = "local";
   const colon = doc.createElement("span");
   colon.className = "rt-p-dim";
   colon.textContent = ":";
@@ -1019,8 +797,8 @@ function renderTerminal(host: HTMLElement, open: (id: string) => void): () => vo
   /* ---------- file contents (first person, natural voice) ---------- */
 
   function writeAbout(): void {
-    print("Rohit Kumar — Bihar, India", "rt-strong rt-mint");
-    print("I build open-source software in public and volunteer with FOSS communities across Bihar.");
+    print("Rohit Kumar", "rt-strong rt-mint");
+    print("I build open-source software in public and volunteer with FOSS communities.");
     print("GitHub @fossism (@Bodhya-Community @fossunited) · FOSS United @fossrohit (“Absurdist”)");
     printLinkRow("GitHub", LINKS.github);
     printLinkRow("FOSS United", LINKS.fossUnited);
@@ -1029,12 +807,11 @@ function renderTerminal(host: HTMLElement, open: (id: string) => void): () => vo
 
   function writeCommunity(): void {
     print("Community — @fossrohit", "rt-strong rt-mint");
-    print("Core team · FOSS Club, GEC Sheikhpura (active)");
     print("Core team · FOSS United Bihar (active)");
     print("Volunteer · IndiaFOSS 2026 — 26–27 Sep 2026, Bengaluru");
     print("Talks", "rt-section");
     print("• Digital Commons and Open Model — FOSS Meetup Katihar · 03 Aug 2026");
-    print("• Digital Commons and Public AI — GEC Sheikhpura · 25 Jul 2026");
+    print("• Digital Commons and Public AI · 25 Jul 2026");
     printLinkRow("FOSS United", LINKS.fossUnited);
     printLinkRow("Writing", LINKS.blog);
   }
@@ -1060,7 +837,6 @@ function renderTerminal(host: HTMLElement, open: (id: string) => void): () => vo
     print(p.desc);
     if (p.stack) print("stack   " + p.stack, "rt-dim");
     if (p.live) printLinkRow("Live", p.live);
-    if (p.demo) printLinkRow("Watch demo", p.demo);
     printLinkRow("Source", p.source);
     if (p.name !== p.slug) print("repo    " + p.slug, "rt-dim");
   }
@@ -1089,7 +865,6 @@ function renderTerminal(host: HTMLElement, open: (id: string) => void): () => vo
     card.append(node("div", "rt-proj-desc", p.desc));
     const links = node("div", "rt-proj-links");
     if (p.live) appendProjectLink(links, "live", p.live);
-    if (p.demo) appendProjectLink(links, "demo", p.demo);
     appendProjectLink(links, "source", p.source);
     card.append(links);
   }
@@ -1195,7 +970,7 @@ function renderTerminal(host: HTMLElement, open: (id: string) => void): () => vo
 
   function cmdWhoami(): void {
     print("Rohit Kumar", "rt-strong rt-mint");
-    print("Open-source builder & FOSS community volunteer from Bihar, India.");
+    print("Open-source builder & FOSS community volunteer.");
     printLinkRow("GitHub", LINKS.github);
     printLinkRow("FOSS United", LINKS.fossUnited);
     print("Run 'about', 'projects', or 'community' for more.", "rt-dim");
@@ -1204,11 +979,8 @@ function renderTerminal(host: HTMLElement, open: (id: string) => void): () => vo
   function cmdProjects(): void {
     print("Selected projects — @fossism", "rt-strong rt-mint");
     for (const p of PROJECTS) {
-      if (p.lead) renderProjectSummary(p);
+      renderProjectSummary(p);
     }
-    const more = line("rt-dim");
-    more.append("Also: fossmeet (Rust), Chhath Pooja Global, Laptop Finder, doc-gen, OpenForm, getfeedback, biharfoss · ");
-    more.append(makeLink(LINKS.repos, "github.com/fossism"));
     print("Run 'github' for handpicked repos or 'cat projects/foss-event-cli.txt'.", "rt-dim");
   }
 
@@ -1219,8 +991,7 @@ function renderTerminal(host: HTMLElement, open: (id: string) => void): () => vo
     printLinkRow("Bodhya", LINKS.bodhyaOrg);
     printLinkRow("FOSS United", LINKS.fossUnitedOrg);
     print("Handpicked repos", "rt-section");
-    const picked: readonly ProjectId[] = [
-      "chalo-chhathghat",
+    const picked: readonly ProjectId[] = ["laptop-finder",
       "chaind-cli",
       "openqr",
       "foss-event-cli",
@@ -1286,7 +1057,7 @@ function renderTerminal(host: HTMLElement, open: (id: string) => void): () => vo
       "        .  /  |  \\  .",
       "          /   |   \\",
       "      ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈",
-      "         chhath · bihar · home",
+      "         open source · home",
     ].join("\n");
     output.appendChild(art);
     print("You found the easter egg.", "rt-strong rt-mint");

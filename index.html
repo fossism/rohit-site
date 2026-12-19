@@ -8,15 +8,9 @@
     <title>Rohit Kumar — Open-Source Developer</title>
     <meta
       name="description"
-      content="Portfolio of Rohit Kumar, an open-source developer from Bihar and core member of FOSS Club, GEC Sheikhpura. Tools for local AI agents and a 3D walk to the Ganga."
+      content="Rohit Kumar’s open-source projects and writing on software and community."
     />
     <meta name="author" content="Rohit Kumar" />
-    <meta name="geo.region" content="IN-BR" />
-    <meta name="geo.placename" content="Sheikhpura, Bihar, India" />
-    <meta
-      name="keywords"
-      content="Rohit Kumar, fossism, open-source developer, FOSS Club, GEC Sheikhpura, Bihar, local AI agents, Chalo Chhathghat"
-    />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -84,11 +78,9 @@
 
         <nav class="site-nav" aria-label="Primary">
           <a href="#work" class="nav-link" data-scroll-work>
-            <span class="nav-link__label">Work</span>
+            <span class="nav-link__label">Projects</span>
           </a>
-          <button type="button" class="nav-link" data-open="community">
-            <span class="nav-link__label">Community</span>
-          </button>
+          <a href="#blog" class="nav-link"><span class="nav-link__label">Blog</span></a>
           <button type="button" class="nav-link" data-open="about">
             <span class="nav-link__label">About</span>
           </button>
@@ -135,9 +127,7 @@
           <div id="hero-intro" class="hero-intro">
             <div class="hero-status">
               <span class="status-square" aria-hidden="true"></span>
-              <span class="status-place">SHEIKHPURA, IN</span>
-              <span class="status-sep" aria-hidden="true">/</span>
-              <time id="ist-clock" class="status-clock" datetime="">--:--:-- IST</time>
+              <span>SOFTWARE &amp; COMMUNITY</span>
             </div>
 
             <h1 class="hero-name">
@@ -147,26 +137,15 @@
 
             <div class="hero-copy">
               <p class="hero-role">Open-source developer</p>
-              <p class="hero-bio">
-                I make tools for local AI agents. I also built a
-                <a
-                  class="hero-bio__link"
-                  href="https://chalo-chhathghat.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >3D walk to the Ganga</a
-                >.
-              </p>
+              <p class="hero-bio">I build command-line tools for event organisers and small web apps that work right in your browser.</p>
             </div>
 
             <div class="hero-actions">
               <a
-                href="#world"
-                id="world-enter"
-                class="btn btn--primary btn--world"
-                data-open-world
+                href="#work" data-scroll-work
+                class="btn btn--primary btn--projects"
               >
-                <span class="btn__label">Explore world</span>
+                <span class="btn__label">View projects</span>
                 <svg
                   class="btn__icon btn__icon--arrow"
                   viewBox="0 0 12 12"
@@ -234,6 +213,7 @@
                   </svg>
                   <span class="btn__label">Terminal</span>
                 </button>
+                <button class="btn btn--quiet" id="computer-toggle" aria-controls="scene-stage" aria-expanded="true">Hide 3D</button>
               </div>
             </div>
           </div>
@@ -353,7 +333,7 @@
           </button>
 
           <a href="#work" class="footer-work-link" data-scroll-work>
-            <span>Work</span>
+            <span>Projects</span>
             <svg
               class="footer-work-link__arrow"
               viewBox="0 0 12 12"
@@ -404,7 +384,7 @@
               <span class="status-square" aria-hidden="true"></span>
               <span id="dialog-index" class="dialog-index">01</span>
               <span class="dialog-sep" aria-hidden="true">/</span>
-              <h2 id="dialog-title" class="dialog-title">Work</h2>
+              <h2 id="dialog-title" class="dialog-title">Projects</h2>
             </div>
             <button
               type="button"
@@ -436,14 +416,6 @@
       tabindex="-1"
     ></section>
 
-    <div
-      id="world"
-      class="world-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Explorable miniature Bihar world"
-      hidden
-    ></div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

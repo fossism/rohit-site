@@ -647,7 +647,7 @@ export function buildWorkstationRig(reg: DisposableRegistry): WorkstationRig {
   addScrew(baseUpper, 1.46, 0.45, 1.15);
   addScrew(baseUpper, 1.46, 0.26, 1.15);
 
-  // Rear panel ports & GEC lab asset sticker
+  // Rear panel ports & RK lab asset sticker
   const iec = new THREE.Mesh(
     trackGeo(new THREE.BoxGeometry(0.24, 0.16, 0.04), reg),
     deepSlotMat,
@@ -842,7 +842,7 @@ export function buildWorkstationRig(reg: DisposableRegistry): WorkstationRig {
   addScrew(monitorFront, -1.10, -0.82, 0.96);
   addScrew(monitorFront, 1.12, -0.82, 0.96);
 
-  // --- LIVED-IN DETAIL #1: Crooked torn masking-tape label 'Rohit / GEC' ---
+  // --- LIVED-IN DETAIL #1: Crooked torn masking-tape label 'Rohit / RK' ---
   const tapeTex = createMaskingTapeTexture(reg);
   const tapeMat = trackMat(
     new THREE.MeshStandardMaterial({
@@ -1443,7 +1443,7 @@ export function buildWorkstationRig(reg: DisposableRegistry): WorkstationRig {
     {
       bodyColor: 0x355c52,
       stripeColor: '#223e37',
-      title: 'gec-foss',
+      title: 'local-foss',
       subtitle: "zine '26",
       tag: '3.5" HD · 03',
       y: 0.0,

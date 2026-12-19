@@ -261,7 +261,7 @@ export function createCrtScreen(reg: DisposableRegistry): CrtScreenController {
     ctx.font = '600 28px "IBM Plex Mono", ui-monospace, monospace';
     ctx.textBaseline = 'top';
     ctx.textAlign = 'left';
-    ctx.fillText('tty1 · rohit@gec', padX + 24, padY + 14);
+    ctx.fillText('tty1 · rohit@local', padX + 24, padY + 14);
     ctx.textAlign = 'right';
     ctx.fillStyle = 'rgba(114, 244, 184, 0.65)';
     ctx.fillText('FOSS · OS', width - padX - 24, padY + 14);
@@ -356,7 +356,7 @@ export function createCrtScreen(reg: DisposableRegistry): CrtScreenController {
     const promptY = 626;
     ctx.font = '700 40px "IBM Plex Mono", ui-monospace, monospace';
     ctx.fillStyle = '#80f9c1';
-    const promptText = 'rohit@gec:~$ ';
+    const promptText = 'rohit@local:~$ ';
     ctx.fillText(promptText, padX + 28, promptY);
 
     const metrics = ctx.measureText(promptText);

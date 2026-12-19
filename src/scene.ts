@@ -339,10 +339,8 @@ export function mountScene(el: HTMLElement, onSelect: (id: string) => void): Sce
     return THREE.MathUtils.clamp(overlap / stageWidth, 0, 0.25);
   };
 
-  const WORLD_OPEN_CLASS = 'is-world-open';
   let isInView = true;
-  let isWorldOpen = document.documentElement.classList.contains(WORLD_OPEN_CLASS);
-  const isActive = (): boolean => !document.hidden && isInView && !isWorldOpen;
+  const isActive = (): boolean => !document.hidden && isInView;
   let renderNow = (_dt: number, _nowMs: number): void => {};
 
   const updateSize = (): void => {
@@ -400,7 +398,7 @@ export function mountScene(el: HTMLElement, onSelect: (id: string) => void): Sce
   });
   resizeObserver.observe(el);
 
-  // --- Interaction: subtle parallax, source-mode horizontal drag orbit, hover picking & clicks ---
+  // --- Interaction: subtle parallax, horizontal drag orbit, hover picking & clicks ---
   const raycaster = new THREE.Raycaster();
   const pointerNdc = new THREE.Vector2(99, 99);
   let parallaxTargetX = 0;
@@ -443,7 +441,7 @@ export function mountScene(el: HTMLElement, onSelect: (id: string) => void): Sce
       canvas.style.cursor = 'grabbing';
     } else if (hoveredGroupId) {
       canvas.style.cursor = 'pointer';
-    } else if (sourceTarget > 0.5 && pointerInside) {
+    } else if (pointerInside) {
       canvas.style.cursor = 'grab';
     } else {
       canvas.style.cursor = '';
@@ -507,7 +505,7 @@ export function mountScene(el: HTMLElement, onSelect: (id: string) => void): Sce
       hoverDirty = true;
     }
 
-    if (activePointerId === e.pointerId && sourceTarget > 0.5) {
+    if (activePointerId === e.pointerId) {
       const totalDx = e.clientX - pointerDownX;
       const totalDy = e.clientY - pointerDownY;
       if (!isDragging) {
@@ -894,19 +892,6 @@ export function mountScene(el: HTMLElement, onSelect: (id: string) => void): Sce
     : null;
   intersectionObserver?.observe(el);
 
-  const worldClassObserver = typeof MutationObserver !== 'undefined'
-    ? new MutationObserver(() => {
-      const nextWorldOpen = document.documentElement.classList.contains(WORLD_OPEN_CLASS);
-      if (nextWorldOpen === isWorldOpen) return;
-      isWorldOpen = nextWorldOpen;
-      syncActiveState(!isWorldOpen);
-    })
-    : null;
-  worldClassObserver?.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['class'],
-  });
-
   // Paint first frame synchronously when active so mount is instantaneous with zero flash
   if (isActive()) {
     renderFrame(0.016, performance.now());
@@ -960,7 +945,6 @@ export function mountScene(el: HTMLElement, onSelect: (id: string) => void): Sce
         cancelAnimationFrame(rafId);
         rafId = 0;
       }
-      worldClassObserver?.disconnect();
       intersectionObserver?.disconnect();
       resizeObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibilityChange);

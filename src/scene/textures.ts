@@ -274,7 +274,7 @@ export function createDriveBadgeTexture(reg: DisposableRegistry): THREE.CanvasTe
 
   ctx.fillStyle = '#a8a293';
   ctx.font = '500 21px "IBM Plex Mono", ui-monospace, monospace';
-  ctx.fillText('OPEN SYS · GEC FOSS', 104, 92);
+  ctx.fillText('OPEN SYS · RK FOSS', 104, 92);
 
   return finalizeTexture(c, reg, { srgb: true });
 }
@@ -308,7 +308,7 @@ export function createMonitorBadgeTexture(reg: DisposableRegistry): THREE.Canvas
   return finalizeTexture(c, reg, { srgb: true });
 }
 
-/** Physical crooked masking-tape label with torn edges & handwritten 'Rohit / GEC'. */
+/** Physical crooked masking-tape label with torn edges & handwritten 'Rohit / RK'. */
 export function createMaskingTapeTexture(reg: DisposableRegistry): THREE.CanvasTexture {
   const w = 512;
   const h = 160;
@@ -376,7 +376,7 @@ export function createMaskingTapeTexture(reg: DisposableRegistry): THREE.CanvasT
   ctx.lineWidth = 4;
   ctx.stroke();
 
-  // Handwritten black Sharpie text: "Rohit / GEC"
+  // Handwritten black Sharpie text: "Rohit / RK"
   ctx.translate(w * 0.5, h * 0.52);
   ctx.rotate(-0.025);
   ctx.textAlign = 'center';
@@ -384,9 +384,9 @@ export function createMaskingTapeTexture(reg: DisposableRegistry): THREE.CanvasT
   ctx.font = '700 60px "Marker Felt", "Comic Sans MS", "Chalkboard SE", cursive, sans-serif';
   // Slight double-pass ink bleed for real marker texture
   ctx.fillStyle = 'rgba(30, 32, 30, 0.35)';
-  ctx.fillText('Rohit / GEC', 1.5, 1.5);
+  ctx.fillText('Rohit / RK', 1.5, 1.5);
   ctx.fillStyle = '#1e201e';
-  ctx.fillText('Rohit / GEC', 0, 0);
+  ctx.fillText('Rohit / RK', 0, 0);
 
   // Tiny hand-drawn underline flick
   ctx.strokeStyle = 'rgba(217, 88, 38, 0.85)';
@@ -659,7 +659,7 @@ export function createFossClubStickerTexture(reg: DisposableRegistry): THREE.Can
 
   ctx.fillStyle = '#f2b84b';
   ctx.font = '600 26px "IBM Plex Mono", ui-monospace, monospace';
-  ctx.fillText('CLUB · GEC', cx, cy + 74);
+  ctx.fillText('COMMUNITY', cx, cy + 74);
 
   return finalizeTexture(c, reg, { srgb: true, anisotropy: 8 });
 }
@@ -675,7 +675,7 @@ export function createAssetTagTexture(reg: DisposableRegistry): THREE.CanvasText
   ctx.fillStyle = '#ece5d6';
   ctx.font = '700 21px "IBM Plex Mono", ui-monospace, monospace';
   ctx.textBaseline = 'middle';
-  ctx.fillText('GEC · LAB 04  //  ASSET', 18, 20);
+  ctx.fillText('RK · LAB 04  //  ASSET', 18, 20);
 
   // Barcode lines
   const rand = seededRandom(1204);
@@ -823,7 +823,7 @@ export function createPcbTexture(reg: DisposableRegistry): THREE.CanvasTexture {
   ctx.font = '700 20px "IBM Plex Mono", ui-monospace, monospace';
   ctx.fillText('ROHIT-86 MAINBOARD REV 2.4', 28, 44);
   ctx.font = '500 15px "IBM Plex Mono", ui-monospace, monospace';
-  ctx.fillText('GEC OPEN HARDWARE · FOSS', 28, s - 28);
+  ctx.fillText('RK OPEN HARDWARE · FOSS', 28, s - 28);
 
   return finalizeTexture(c, reg, { srgb: true, anisotropy: 4 });
 }

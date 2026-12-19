@@ -502,7 +502,7 @@ button {
     box-shadow 180ms var(--ease-out);
 }
 
-.btn--world {
+.btn--projects {
   height: 2.95rem;
   padding: 0 1.4rem;
 }
@@ -526,7 +526,7 @@ button {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn--world:hover .btn__icon--arrow {
+  .btn--projects:hover .btn__icon--arrow {
     transform: translate(1.8px, -1.8px);
   }
 
@@ -1969,7 +1969,7 @@ button {
     gap: 0.55rem;
   }
 
-  .btn--world {
+  .btn--projects {
     width: 100%;
     height: 2.85rem;
   }
